@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="AmAI — Your digital identity, powered by AI. More believable than Google. Curated by you."/>
+<title>AmAI — Build My Digital Identity</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Bebas+Neue&display=swap');
+
+/* ── RESET & ROOT ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --void:      #0A0A14;
+  --deep:      #10101E;
+  --panel:     #16162A;
+  --border:    #2A2A45;
+  --orange:    #FF6B1A;
+  --ember:     #FF3D00;
+  --crimson:   #C62828;
+  --lavender:  #A78BCC;
+  --muted:     #7070A0;
+  --white:     #F0EEF8;
+  --green:     #22C55E;
+  --grad:      linear-gradient(150deg,#FF6B1A 0%,#FF3D00 55%,#C62828 100%);
+  --grad-r:    linear-gradient(150deg,#C62828 0%,#FF3D00 55%,#FF6B1A 100%);
+  --font-d:    'Bebas Neue',sans-serif;
+  --font-b:    'Space Grotesk',sans-serif;
+}
+
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-b);
+  background:var(--void);
+  color:var(--white);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* scanline atmosphere */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:998;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.018) 3px,rgba(0,0,0,0.018) 4px);
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.85rem 2.5rem;
+  background:rgba(10,10,20,0.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:var(--font-d);font-size:1.85rem;letter-spacing:.06em;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  text-decoration:none;
+}
+.nav-center{display:flex;gap:2rem;}
+.nav-center a{
+  font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color .2s;
+}
+.nav-center a:hover{color:var(--white);}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.nav-login{font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;}
+.nav-login:hover{color:var(--white);}
+.btn-nav{
+  background:var(--grad);border:none;border-radius:3px;
+  padding:.42rem 1.15rem;font-family:var(--font-b);
+  font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;cursor:pointer;text-decoration:none;transition:filter .2s;
+}
+.btn-nav:hover{filter:brightness(1.15);}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:7rem 2rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero-glow-l{
+  position:absolute;width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,107,26,.1) 0%,transparent 70%);
+  top:20%;left:-10%;pointer-events:none;
+}
+.hero-glow-r{
+  position:absolute;width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(167,139,204,.07) 0%,transparent 70%);
+  top:30%;right:-8%;pointer-events:none;
+}
+
+.hero-label{
+  font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:1.4rem;display:flex;align-items:center;gap:.6rem;
+}
+.hero-label-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.8);opacity:.4;}}
+
+.hero-headline{
+  font-family:var(--font-d);
+  font-size:clamp(3.5rem,12vw,9rem);
+  line-height:.88;letter-spacing:.02em;
+  text-align:center;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 70px rgba(255,107,26,.2));
+  margin-bottom:.5rem;
+}
+.hero-verdict{
+  font-family:var(--font-d);
+  font-size:clamp(1rem,2.5vw,1.6rem);
+  letter-spacing:.2em;color:var(--lavender);
+  text-align:center;margin-bottom:.7rem;
+}
+.hero-killer{
+  font-family:var(--font-d);
+  font-size:clamp(1.1rem,2.8vw,2rem);
+  letter-spacing:.05em;text-align:center;
+  line-height:1.15;margin-bottom:2.8rem;
+}
+.hero-killer em{
+  font-style:normal;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ── SPLIT DEMO ── */
+.demo-intro{
+  font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);text-align:center;margin-bottom:1.2rem;
+}
+.demo-intro span{color:var(--orange);}
+
+.split-demo{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1.2rem;width:100%;max-width:820px;
+  margin-bottom:3rem;
+}
+.demo-col-label{
+  font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);text-align:center;margin-bottom:.6rem;
+}
+.demo-col-label b{color:var(--orange);}
+
+/* phone shell */
+.phone{
+  background:var(--deep);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 0 1px rgba(255,107,26,.05);
+  transition:box-shadow .3s;
+}
+.phone:hover{box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,107,26,.15);}
+.phone-bar{
+  background:var(--panel);padding:.5rem .85rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.phone-dots{display:flex;gap:.3rem;}
+.pdot{width:7px;height:7px;border-radius:50%;}
+.phone-url{font-size:.58rem;color:var(--muted);letter-spacing:.04em;}
+
+/* profile inside phone */
+.pi{background:var(--void);padding:1rem .85rem;}
+.pi-top{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:.7rem;
+}
+.pi-status{display:flex;align-items:center;gap:.25rem;color:var(--orange);font-weight:600;}
+.pi-sdot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+.pi-socials{
+  display:flex;justify-content:center;gap:.9rem;
+  font-size:.55rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.7rem;
+}
+.pi-socials span{cursor:pointer;transition:color .15s;}
+.pi-socials span:hover{color:var(--orange);}
+.pi-name{
+  font-family:var(--font-d);
+  font-size:clamp(1.8rem,5vw,2.8rem);
+  line-height:.88;letter-spacing:.03em;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  text-align:center;margin-bottom:.2rem;
+}
+.pi-tagline{
+  font-family:var(--font-d);font-size:.7rem;letter-spacing:.18em;
+  color:var(--lavender);text-align:center;margin-bottom:.65rem;
+}
+.pi-tags{display:flex;flex-wrap:wrap;gap:.28rem;justify-content:center;margin-bottom:.7rem;}
+.pi-tag{
+  font-size:.52rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  border:1px solid var(--border);border-radius:999px;padding:.15rem .45rem;color:var(--muted);
+}
+.pi-menu{
+  background:var(--grad);border-radius:6px;padding:.65rem .7rem;margin-bottom:.7rem;
+}
+.pi-mi{
+  text-align:center;font-family:var(--font-d);font-size:.95rem;letter-spacing:.13em;
+  color:rgba(0,0,0,.72);padding:.28rem 0;
+  border-bottom:1px solid rgba(0,0,0,.1);cursor:pointer;transition:color .15s;
+}
+.pi-mi:last-child{border-bottom:none;}
+.pi-mi:hover{color:#000;}
+
+/* tabs */
+.pi-tabs{display:flex;border-bottom:1px solid var(--border);}
+.pi-tab{
+  flex:1;text-align:center;padding:.4rem .15rem;
+  font-size:.52rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;
+  transition:all .18s;white-space:nowrap;
+}
+.pi-tab.on{color:var(--orange);border-bottom-color:var(--orange);}
+.pi-tab:hover{color:var(--white);}
+
+/* panels */
+.pi-panel{display:none;padding:.6rem .7rem;}
+.pi-panel.on{display:block;}
+
+/* messages */
+.pi-msgs{
+  display:flex;flex-direction:column;gap:.35rem;
+  min-height:48px;max-height:110px;overflow-y:auto;margin-bottom:.45rem;
+}
+.pi-msgs::-webkit-scrollbar{width:2px;}
+.pi-msgs::-webkit-scrollbar-thumb{background:var(--border);}
+.pmsg{
+  font-size:.7rem;line-height:1.45;padding:.35rem .55rem;
+  border-radius:5px;max-width:86%;
+  animation:fu .2s ease;
+}
+@keyframes fu{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+.pmsg-b{background:var(--panel);border:1px solid var(--border);align-self:flex-start;border-radius:3px 5px 5px 5px;}
+.pmsg-u{background:var(--orange);color:#fff;align-self:flex-end;border-radius:5px 3px 5px 5px;}
+
+.pi-irow{
+  display:flex;align-items:center;background:var(--panel);
+  border:1px solid var(--border);border-radius:4px;
+  padding:.3rem .55rem;margin-bottom:.4rem;
+}
+.pi-inp{flex:1;background:transparent;border:none;outline:none;font-family:var(--font-b);font-size:.68rem;color:var(--white);}
+.pi-inp::placeholder{color:var(--muted);}
+.pi-go{color:var(--orange);font-size:.8rem;cursor:pointer;flex-shrink:0;}
+.pi-chips{display:flex;gap:.28rem;flex-wrap:wrap;}
+.pchip{
+  font-size:.55rem;font-weight:600;background:var(--panel);
+  border:1px solid var(--border);border-radius:3px;
+  padding:.15rem .45rem;cursor:pointer;color:var(--white);transition:all .12s;
+}
+.pchip:hover{border-color:var(--orange);color:var(--orange);}
+
+/* vibe textarea */
+.pi-vta{
+  width:100%;background:var(--panel);border:1px solid var(--border);
+  border-radius:4px;padding:.4rem .55rem;margin-bottom:.4rem;
+  font-family:var(--font-b);font-size:.68rem;color:var(--white);
+  resize:none;outline:none;min-height:48px;
+}
+.pi-vta::placeholder{color:var(--muted);}
+.pi-vres{
+  background:var(--panel);border:1px solid var(--border);border-radius:4px;
+  padding:.45rem .55rem;font-size:.68rem;line-height:1.5;
+  display:none;margin-bottom:.4rem;
+}
+.pi-vres-lbl{font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--lavender);margin-bottom:.25rem;}
+
+/* scope report */
+.pi-sres{
+  background:var(--deep);border:1px solid var(--border);border-radius:4px;
+  padding:.5rem .6rem;font-size:.68rem;line-height:1.58;
+  display:none;margin-bottom:.4rem;
+}
+.pi-sres-hd{font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:.3rem;display:flex;align-items:center;gap:.25rem;}
+.pi-sact{display:flex;gap:.35rem;margin-top:.4rem;}
+.pi-sbtn{
+  flex:1;padding:.32rem .4rem;border-radius:3px;
+  font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  cursor:pointer;transition:all .18s;border:none;font-family:var(--font-b);
+}
+.pi-sbtn-g{background:transparent;color:var(--white);border:1px solid var(--border);}
+.pi-sbtn-g:hover{border-color:var(--muted);}
+.pi-sbtn-s{background:var(--orange);color:#fff;}
+.pi-sbtn-s:hover{background:#d95a12;}
+
+/* surprise */
+.surp-wrap{text-align:center;padding:.4rem 0;}
+.surp-q{font-size:.74rem;color:var(--lavender);font-style:italic;min-height:34px;line-height:1.5;margin-bottom:.4rem;}
+.surp-a{font-size:.7rem;color:var(--white);line-height:1.5;min-height:42px;margin-bottom:.5rem;display:none;}
+.surp-btn{
+  background:var(--grad);border:none;border-radius:3px;
+  padding:.38rem .9rem;font-size:.65rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:#fff;cursor:pointer;font-family:var(--font-b);
+  transition:filter .2s;
+}
+.surp-btn:hover{filter:brightness(1.12);}
+
+/* process text */
+.proc-text{font-size:.72rem;color:var(--muted);line-height:1.6;}
+.proc-text strong{color:var(--white);display:block;margin-bottom:.15rem;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;}
+.proc-block{margin-bottom:.7rem;}
+
+/* ── HERO CTA ── */
+.hero-cta-row{display:flex;gap:.85rem;flex-wrap:wrap;justify-content:center;}
+.btn-primary{
+  background:var(--grad);border:none;border-radius:3px;
+  padding:.9rem 2.4rem;font-family:var(--font-b);
+  font-size:.88rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;cursor:pointer;text-decoration:none;
+  transition:filter .2s,transform .2s;display:inline-block;
+}
+.btn-primary:hover{filter:brightness(1.12);transform:translateY(-2px);}
+.btn-secondary{
+  background:transparent;border:1.5px solid var(--border);border-radius:3px;
+  padding:.88rem 2.2rem;font-family:var(--font-b);
+  font-size:.88rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--white);cursor:pointer;text-decoration:none;
+  transition:border-color .2s,color .2s;display:inline-block;
+}
+.btn-secondary:hover{border-color:var(--orange);color:var(--orange);}
+
+/* ── TICKER ── */
+.ticker{
+  overflow:hidden;border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);padding:.6rem 0;
+  background:var(--deep);
+}
+.ticker-track{display:flex;gap:3rem;white-space:nowrap;animation:ticker 30s linear infinite;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ti{font-size:.67rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);flex-shrink:0;}
+.ti b{color:var(--orange);margin-right:.3rem;}
+
+/* ── SECTIONS ── */
+.section{max-width:1080px;margin:0 auto;padding:6rem 2.5rem;}
+.section.tight{padding-top:3rem;}
+.eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);margin-bottom:.8rem;}
+.sec-title{font-family:var(--font-d);font-size:clamp(2.4rem,6vw,4.6rem);letter-spacing:.02em;line-height:.96;margin-bottom:.7rem;}
+.sec-title i{font-style:normal;color:var(--lavender);}
+.sec-sub{color:var(--muted);font-size:.94rem;line-height:1.75;margin-bottom:3rem;max-width:560px;}
+
+/* ── GOOGLE KILLER ── */
+.gk-wrap{display:grid;grid-template-columns:1fr 48px 1fr;gap:1.2rem;align-items:start;}
+.gk-col{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:1.8rem 1.5rem;}
+.gk-col.win{border-color:var(--orange);background:rgba(255,107,26,.055);}
+.gk-lbl{font-size:.67rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;}
+.gk-lbl.hot{color:var(--orange);}
+.gk-row{font-size:.84rem;color:var(--muted);padding:.42rem 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:.5rem;line-height:1.4;}
+.gk-row:last-child{border-bottom:none;}
+.gk-vs{font-family:var(--font-d);font-size:2rem;color:var(--border);text-align:center;align-self:center;}
+
+/* ── HOW IT WORKS ── */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem;}
+.step{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:1.8rem 1.5rem;position:relative;overflow:hidden;transition:border-color .2s,transform .2s;}
+.step:hover{border-color:var(--orange);transform:translateY(-3px);}
+.step-n{
+  position:absolute;top:.5rem;right:1rem;
+  font-family:var(--font-d);font-size:4.5rem;line-height:1;
+  color:rgba(255,107,26,.055);
+}
+.step-ico{font-size:1.7rem;margin-bottom:.9rem;}
+.step h3{font-family:var(--font-d);font-size:1.3rem;letter-spacing:.04em;margin-bottom:.4rem;}
+.step p{font-size:.83rem;color:var(--muted);line-height:1.65;}
+
+/* ── FEATURES GRID ── */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;}
+.feat{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:1.6rem;}
+.feat-ico{font-size:1.4rem;margin-bottom:.7rem;}
+.feat h4{font-size:.92rem;font-weight:600;margin-bottom:.35rem;}
+.feat p{font-size:.82rem;color:var(--muted);line-height:1.65;}
+
+/* ── USE CASES ── */
+.use-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.9rem;}
+.use-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:7px;
+  padding:1.2rem 1rem;text-align:center;transition:all .2s;cursor:default;
+}
+.use-card:hover{border-color:var(--orange);transform:translateY(-2px);}
+.use-ico{font-size:1.6rem;margin-bottom:.5rem;}
+.use-title{font-size:.82rem;font-weight:600;margin-bottom:.2rem;}
+.use-sub{font-size:.7rem;color:var(--muted);}
+
+/* ── TABS MEANING TABLE ── */
+.tab-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+.tab-table th{font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.6rem 1rem;text-align:left;border-bottom:1px solid var(--border);}
+.tab-table th:first-child{width:120px;}
+.tab-table td{padding:.75rem 1rem;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5;color:var(--muted);}
+.tab-table td:first-child{font-weight:600;color:var(--orange);}
+.tab-table tr:last-child td{border-bottom:none;}
+.tab-table tr:hover td{background:rgba(255,107,26,.03);}
+
+/* ── PRICING ── */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1.4rem;}
+.pc{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:1.8rem;transition:transform .2s;}
+.pc:hover{transform:translateY(-3px);}
+.pc.hot{border-color:var(--orange);background:rgba(255,107,26,.055);}
+.pc-badge{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--orange);color:#fff;padding:.17rem .52rem;border-radius:2px;margin-bottom:.6rem;}
+.pc-name{font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;}
+.pc-price{font-family:var(--font-d);font-size:3.4rem;line-height:1;color:var(--white);margin-bottom:.12rem;}
+.pc-price sup{font-size:1.3rem;vertical-align:top;margin-top:.42rem;display:inline-block;}
+.pc-period{font-size:.76rem;color:var(--muted);margin-bottom:1.4rem;}
+.pc-list{list-style:none;margin-bottom:1.6rem;}
+.pc-list li{font-size:.81rem;color:var(--muted);padding:.38rem 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:.45rem;line-height:1.4;}
+.pc-list li::before{content:'✦';color:var(--orange);font-size:.52rem;flex-shrink:0;margin-top:3px;}
+.pc-list li.off{opacity:.3;}
+.pc-list li.off::before{color:var(--muted);}
+
+/* ── IMPORT METHODS ── */
+.import-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.9rem;}
+.imp{background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:1.2rem 1rem;text-align:center;transition:all .2s;}
+.imp:hover{border-color:var(--orange);transform:translateY(-2px);}
+.imp-ico{font-size:1.6rem;margin-bottom:.5rem;}
+.imp-lbl{font-size:.8rem;font-weight:600;margin-bottom:.18rem;}
+.imp-sub{font-size:.68rem;color:var(--muted);}
+
+/* ── SIGNUP FORM ── */
+.signup-wrap{
+  max-width:640px;margin:0 auto;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:10px;padding:2.8rem 2.5rem;
+}
+.signup-title{font-family:var(--font-d);font-size:clamp(2rem,5vw,3.2rem);letter-spacing:.03em;margin-bottom:.4rem;}
+.signup-sub{font-size:.9rem;color:var(--muted);margin-bottom:2rem;line-height:1.65;}
+.field{margin-bottom:1rem;}
+.field label{display:block;font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem;}
+.field input,.field textarea,.field select{
+  width:100%;background:var(--void);border:1px solid var(--border);border-radius:3px;
+  padding:.68rem .9rem;font-family:var(--font-b);font-size:.88rem;color:var(--white);
+  outline:none;transition:border-color .2s;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--orange);}
+.field textarea{resize:vertical;min-height:80px;}
+.field select option{background:var(--panel);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.opt{font-size:.58rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--lavender);background:rgba(167,139,204,.12);padding:.1rem .32rem;border-radius:2px;margin-left:.3rem;}
+.mode-pick{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1rem;}
+.mode-opt{
+  background:var(--void);border:1.5px solid var(--border);border-radius:4px;
+  padding:1rem;text-align:center;cursor:pointer;transition:all .2s;
+}
+.mode-opt:hover,.mode-opt.chosen{border-color:var(--orange);background:rgba(255,107,26,.07);}
+.mode-opt-icon{font-size:1.4rem;margin-bottom:.4rem;}
+.mode-opt-name{font-size:.8rem;font-weight:600;margin-bottom:.15rem;}
+.mode-opt-desc{font-size:.65rem;color:var(--muted);line-height:1.45;}
+.consent-mini{background:var(--void);border:1px solid var(--border);border-radius:4px;padding:1rem;margin-bottom:1rem;}
+.consent-mini-title{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:.6rem;}
+.ci{display:flex;align-items:flex-start;gap:.55rem;margin-bottom:.45rem;font-size:.8rem;color:var(--muted);line-height:1.45;cursor:pointer;}
+.ci input[type=checkbox]{margin-top:2px;accent-color:var(--orange);cursor:pointer;flex-shrink:0;}
+.form-note{font-size:.75rem;color:var(--muted);text-align:center;margin-top:1rem;line-height:1.6;}
+
+/* ── SUCCESS ── */
+.success-box{
+  display:none;text-align:center;padding:3.5rem 2rem;
+  background:var(--panel);border:1px solid var(--orange);
+  border-radius:10px;max-width:600px;margin:0 auto;
+}
+.success-title{font-family:var(--font-d);font-size:3.2rem;letter-spacing:.05em;color:var(--orange);margin-bottom:.5rem;}
+.success-sub{font-size:.92rem;color:var(--muted);line-height:1.7;margin-bottom:1rem;}
+.success-link{
+  display:inline-block;font-size:1.05rem;font-weight:600;
+  color:var(--orange);background:rgba(255,107,26,.1);
+  border:1px solid rgba(255,107,26,.3);border-radius:4px;
+  padding:.5rem 1.4rem;margin-top:.5rem;letter-spacing:.04em;
+}
+.success-tip{font-size:.78rem;color:var(--muted);margin-top:.9rem;}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);padding:2rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{font-family:var(--font-d);font-size:1.4rem;letter-spacing:.06em;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:.73rem;color:var(--muted);text-decoration:none;letter-spacing:.06em;transition:color .2s;}
+.footer-links a:hover{color:var(--white);}
+.footer-copy{font-size:.72rem;color:var(--muted);}
+.footer-copy b{color:var(--orange);}
+
+/* ── MOBILE ── */
+@media(max-width:720px){
+  nav{padding:.8rem 1.2rem;}
+  .nav-center{display:none;}
+  .hero{padding:6rem 1.2rem 3rem;}
+  .split-demo{grid-template-columns:1fr;max-width:360px;}
+  .gk-wrap{grid-template-columns:1fr;}
+  .gk-vs{display:none;}
+  .frow,.mode-pick{grid-template-columns:1fr;}
+  .section{padding:4rem 1.4rem;}
+  .signup-wrap{padding:2rem 1.3rem;}
+  footer{flex-direction:column;text-align:center;}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="logo" href="#">AmAI</a>
+  <div class="nav-center">
+    <a href="#why">Why AmAI</a>
+    <a href="#how">How It Works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#signup">Get Started</a>
+  </div>
+  <div class="nav-right">
+    <a class="nav-login" href="#">Log In</a>
+    <a class="btn-nav" href="#signup">Build My AmAI</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-glow-l"></div>
+  <div class="hero-glow-r"></div>
+
+  <div class="hero-label">
+    <span class="hero-label-dot"></span>
+    Digital Identity Platform — Now Live
+  </div>
+
+  <div class="hero-headline">AmAI</div>
+  <div class="hero-verdict">Your Digital Identity. Powered by AI.</div>
+  <div class="hero-killer">
+    <em>More believable than Google.</em><br>Curated by you.
+  </div>
+
+  <div class="demo-intro">
+    ✦ <span>Try it live</span> — this is exactly what your visitors see ✦
+  </div>
+
+  <!-- SPLIT DEMO -->
+  <div class="split-demo">
+
+    <!-- DEV -->
+    <div>
+      <div class="demo-col-label"><b>⚡ Developer Mode</b></div>
+      <div class="phone">
+        <div class="phone-bar">
+          <div class="phone-dots">
+            <div class="pdot" style="background:#FF5F57"></div>
+            <div class="pdot" style="background:#FFBD2E"></div>
+            <div class="pdot" style="background:#28C840"></div>
+          </div>
+          <span class="phone-url">amai.page/devname</span>
+          <span></span>
+        </div>
+        <div class="pi">
+          <div class="pi-top">
+            <span>NV — 2026</span>
+            <div class="pi-status"><span class="pi-sdot"></span>OPEN TO WORK</div>
+            <span id="dClock"></span>
+          </div>
+          <div class="pi-socials"><span>X</span><span>GitHub</span><span>YouTube</span></div>
+          <div class="pi-name">YOUR<br>NAME</div>
+          <div class="pi-tagline">Building things people actually use.</div>
+          <div class="pi-tags">
+            <span class="pi-tag">React</span><span class="pi-tag">Node</span>
+            <span class="pi-tag">Supabase</span><span class="pi-tag">AI</span>
+          </div>
+          <div class="pi-menu">
+            <div class="pi-mi">About Me</div>
+            <div class="pi-mi">Projects</div>
+            <div class="pi-mi">Contact</div>
+          </div>
+          <div class="pi-tabs">
+            <div class="pi-tab on" onclick="dt('ask',this)">🤖 Ask</div>
+            <div class="pi-tab" onclick="dt('vibe',this)">🎨 Vibe</div>
+            <div class="pi-tab" onclick="dt('build',this)">🔧 Build</div>
+            <div class="pi-tab" onclick="dt('surp',this)">🎲 Surprise</div>
+          </div>
+
+          <div class="pi-panel on" id="d-ask">
+            <div class="pi-msgs" id="dAskMsgs">
+              <div class="pmsg pmsg-b">Hey! Ask me about my work, stack, availability or rates. 👋</div>
+            </div>
+            <div class="pi-irow">
+              <input class="pi-inp" id="dAskInp" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')dAsk()"/>
+              <span class="pi-go" onclick="dAsk()">↵</span>
+            </div>
+            <div class="pi-chips">
+              <span class="pchip" onclick="dAskQ('Are you available?')">Available?</span>
+              <span class="pchip" onclick="dAskQ('What\\'s your rate?')">Rates?</span>
+              <span class="pchip" onclick="dAskQ('What tech do you use?')">Stack?</span>
+            </div>
+          </div>
+
+          <div class="pi-panel" id="d-vibe">
+            <textarea class="pi-vta" id="dVibeInp" placeholder="Describe the site you want... dark e-commerce, Apple-but-edgier, brutalist portfolio..."></textarea>
+            <div class="pi-chips" style="margin-bottom:.4rem;">
+              <span class="pchip" onclick="dVibeQ('Dark brutalist portfolio')">Brutalist</span>
+              <span class="pchip" onclick="dVibeQ('Warm SaaS, conversion focused')">SaaS</span>
+              <span class="pchip" onclick="dVibeQ('Gen Z e-commerce energy')">E-com</span>
+            </div>
+            <button onclick="dVibe()" style="width:100%;background:var(--grad);border:none;border-radius:3px;padding:.38rem;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;cursor:pointer;font-family:var(--font-b);">Get Vibe Direction ✦</button>
+            <div class="pi-vres" id="dVibeRes"><div class="pi-vres-lbl">🎨 Vibe Direction</div><div id="dVibeText"></div></div>
+          </div>
+
+          <div class="pi-panel" id="d-build">
+            <textarea class="pi-vta" id="dBuildInp" placeholder="Describe your project... e.g. A Slack bot that summarises threads with AI and posts daily digests"></textarea>
+            <div class="pi-chips" style="margin-bottom:.4rem;">
+              <span class="pchip" onclick="dBuildQ('Scope a chatbot')">Chatbot</span>
+              <span class="pchip" onclick="dBuildQ('Crypto dashboard')">Crypto app</span>
+              <span class="pchip" onclick="dBuildQ('How long for an MVP?')">MVP timeline</span>
+            </div>
+            <button onclick="dBuild()" style="width:100%;background:var(--grad);border:none;border-radius:3px;padding:.38rem;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;cursor:pointer;font-family:var(--font-b);">Get Scope Report ✦</button>
+            <div class="pi-sres" id="dScopeRes">
+              <div class="pi-sres-hd">🔧 SCOPE REPORT · AI answer</div>
+              <div id="dScopeText"></div>
+              <div class="pi-sact">
+                <button class="pi-sbtn pi-sbtn-g" onclick="dBuildClear()">ASK AGAIN</button>
+                <button class="pi-sbtn pi-sbtn-s">SEND TO DEV →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pi-panel" id="d-surp">
+            <div class="surp-wrap">
+              <div class="surp-q" id="dSurpQ">Hit the button — get a random question about me.</div>
+              <div class="surp-a" id="dSurpA"></div>
+              <button class="surp-btn" onclick="dSurp()">🎲 Surprise Me</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRO -->
+    <div>
+      <div class="demo-col-label"><b>🌐 Professional Mode</b></div>
+      <div class="phone">
+        <div class="phone-bar">
+          <div class="phone-dots">
+            <div class="pdot" style="background:#FF5F57"></div>
+            <div class="pdot" style="background:#FFBD2E"></div>
+            <div class="pdot" style="background:#28C840"></div>
+          </div>
+          <span class="phone-url">amai.page/proname</span>
+          <span></span>
+        </div>
+        <div class="pi">
+          <div class="pi-top">
+            <span>AM — 2026</span>
+            <div class="pi-status"><span class="pi-sdot"></span>AVAILABLE</div>
+            <span id="pClock"></span>
+          </div>
+          <div class="pi-socials"><span>LinkedIn</span><span>Instagram</span><span>TikTok</span></div>
+          <div class="pi-name">YOUR<br>NAME</div>
+          <div class="pi-tagline">Your tagline goes right here.</div>
+          <div class="pi-tags">
+            <span class="pi-tag">Coaching</span><span class="pi-tag">Strategy</span><span class="pi-tag">Speaking</span>
+          </div>
+          <div class="pi-menu">
+            <div class="pi-mi">About Me</div>
+            <div class="pi-mi">Services</div>
+            <div class="pi-mi">Contact</div>
+          </div>
+          <div class="pi-tabs">
+            <div class="pi-tab on" onclick="pt('ask',this)">🤖 Ask</div>
+            <div class="pi-tab" onclick="pt('vibe',this)">✨ Vibe</div>
+            <div class="pi-tab" onclick="pt('build',this)">📋 Process</div>
+            <div class="pi-tab" onclick="pt('surp',this)">🎲 Surprise</div>
+          </div>
+
+          <div class="pi-panel on" id="p-ask">
+            <div class="pi-msgs" id="pAskMsgs">
+              <div class="pmsg pmsg-b">Hi! Ask me about services, availability, or how we can work together. 👋</div>
+            </div>
+            <div class="pi-irow">
+              <input class="pi-inp" id="pAskInp" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')pAsk()"/>
+              <span class="pi-go" onclick="pAsk()">↵</span>
+            </div>
+            <div class="pi-chips">
+              <span class="pchip" onclick="pAskQ('What services do you offer?')">Services</span>
+              <span class="pchip" onclick="pAskQ('What are your rates?')">Rates</span>
+              <span class="pchip" onclick="pAskQ('How do we get started?')">Get started</span>
+            </div>
+          </div>
+
+          <div class="pi-panel" id="p-vibe">
+            <div class="proc-block"><div class="proc-text"><strong>Working Style</strong>Direct, warm, and results-first. Every session has a clear outcome — no fluff, no filler.</div></div>
+            <div class="proc-block"><div class="proc-text"><strong>Who I Work Best With</strong>Founders and professionals who know what they want but need someone to help them get there faster.</div></div>
+            <div class="proc-block"><div class="proc-text"><strong>My Energy</strong>High-accountability. I'll push you. You'll thank me later.</div></div>
+          </div>
+
+          <div class="pi-panel" id="p-build">
+            <textarea class="pi-vta" id="pBuildInp" placeholder="Tell me what you need help with... e.g. I want to launch my consulting practice in 90 days"></textarea>
+            <button onclick="pBuild()" style="width:100%;background:var(--grad);border:none;border-radius:3px;padding:.38rem;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;cursor:pointer;font-family:var(--font-b);">Get My Process Plan ✦</button>
+            <div class="pi-sres" id="pProcRes">
+              <div class="pi-sres-hd">📋 PROCESS PLAN · AI answer</div>
+              <div id="pProcText"></div>
+              <div class="pi-sact">
+                <button class="pi-sbtn pi-sbtn-g" onclick="pBuildClear()">ASK AGAIN</button>
+                <button class="pi-sbtn pi-sbtn-s">REACH OUT →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pi-panel" id="p-surp">
+            <div class="surp-wrap">
+              <div class="surp-q" id="pSurpQ">Hit the button — get a random question about me.</div>
+              <div class="surp-a" id="pSurpA"></div>
+              <button class="surp-btn" onclick="pSurp()">🎲 Surprise Me</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end split-demo -->
+
+  <div class="hero-cta-row">
+    <a class="btn-primary" href="#signup">Build My AmAI ✦</a>
+    <a class="btn-secondary" href="#how">See How It Works</a>
+  </div>
+</div>
+
+<!-- ── TICKER ── -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ti"><b>✦</b>More believable than Google</span>
+    <span class="ti"><b>✦</b>LinkedIn → AmAI</span>
+    <span class="ti"><b>✦</b>Résumé → AmAI</span>
+    <span class="ti"><b>✦</b>Business Card → AmAI</span>
+    <span class="ti"><b>✦</b>Voice Memo → AmAI</span>
+    <span class="ti"><b>✦</b>Napkin Notes → AmAI</span>
+    <span class="ti"><b>✦</b>Just Talk → AmAI</span>
+    <span class="ti"><b>✦</b>Ask Me · Vibe · Build · Surprise</span>
+    <span class="ti"><b>✦</b>Developer Mode</span>
+    <span class="ti"><b>✦</b>Professional Mode</span>
+    <span class="ti"><b>✦</b>Put it in your bio</span>
+    <span class="ti"><b>✦</b>More believable than Google</span>
+    <span class="ti"><b>✦</b>LinkedIn → AmAI</span>
+    <span class="ti"><b>✦</b>Résumé → AmAI</span>
+    <span class="ti"><b>✦</b>Business Card → AmAI</span>
+    <span class="ti"><b>✦</b>Voice Memo → AmAI</span>
+    <span class="ti"><b>✦</b>Napkin Notes → AmAI</span>
+    <span class="ti"><b>✦</b>Just Talk → AmAI</span>
+    <span class="ti"><b>✦</b>Ask Me · Vibe · Build · Surprise</span>
+    <span class="ti"><b>✦</b>Developer Mode</span>
+    <span class="ti"><b>✦</b>Professional Mode</span>
+    <span class="ti"><b>✦</b>Put it in your bio</span>
+  </div>
+</div>
+
+<!-- ── WHY AMAI ── -->
+<div class="section" id="why">
+  <div class="eyebrow">The Truth About Your Online Identity</div>
+  <div class="sec-title">No more<br><i>hocus pocus.</i></div>
+  <p class="sec-sub">When someone Googles you, they get whatever the internet decided. Wrong info. Someone else's name. A 5-year-old article. AmAI fixes that — because you built it, word for word.</p>
+  <div class="gk-wrap">
+    <div class="gk-col">
+      <div class="gk-lbl">🔍 Googling You</div>
+      <div class="gk-row"><span>❌</span>What the internet thinks you are</div>
+      <div class="gk-row"><span>❌</span>Outdated or flat-out wrong</div>
+      <div class="gk-row"><span>❌</span>Someone else with your name</div>
+      <div class="gk-row"><span>❌</span>Static — can't answer questions</div>
+      <div class="gk-row"><span>❌</span>You have zero control</div>
+      <div class="gk-row"><span>❌</span>No lead capture, no conversion</div>
+    </div>
+    <div class="gk-vs">VS</div>
+    <div class="gk-col win">
+      <div class="gk-lbl hot">✦ Your AmAI</div>
+      <div class="gk-row"><span>✅</span>Curated entirely by you</div>
+      <div class="gk-row"><span>✅</span>Always current, always accurate</div>
+      <div class="gk-row"><span>✅</span>Unmistakably, 100% you</div>
+      <div class="gk-row"><span>✅</span>AI answers questions 24/7</div>
+      <div class="gk-row"><span>✅</span>You own every word</div>
+      <div class="gk-row"><span>✅</span>Converts visitors into real leads</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── HOW IT WORKS ── -->
+<div class="section tight" id="how">
+  <div class="eyebrow">The Process</div>
+  <div class="sec-title">You fill.<br><i>We build.</i><br>You share.</div>
+  <p class="sec-sub">Bring anything — LinkedIn, résumé, a photo of a napkin. Our AI extracts, generates, and launches your identity site. No coding. No design experience. Just you.</p>
+  <div class="steps">
+    <div class="step"><div class="step-n">1</div><div class="step-ico">📥</div><h3>Import</h3><p>LinkedIn URL, PDF résumé, business card photo, voice memo, screenshot, or just chat with our AI. Bring anything.</p></div>
+    <div class="step"><div class="step-n">2</div><div class="step-ico">🎛️</div><h3>Pick Your Mode</h3><p>Developer Mode for pre-sales scoping. Professional Mode for coaches, consultants, creatives, realtors — anyone.</p></div>
+    <div class="step"><div class="step-n">3</div><div class="step-ico">🤖</div><h3>Your AI Goes Live</h3><p>Your AI knows your services, rates, availability, vibe, and personality. It answers so you don't have to.</p></div>
+    <div class="step"><div class="step-n">4</div><div class="step-ico">🔗</div><h3>Share Everywhere</h3><p>One link. Bio, email signature, DMs, business card QR. Your AI handles first contact — around the clock.</p></div>
+  </div>
+</div>
+
+<!-- ── TAB MEANINGS ── -->
+<div class="section tight">
+  <div class="eyebrow">Four Tabs. Infinite Professions.</div>
+  <div class="sec-title">Your tabs adapt<br><i>to who you are.</i></div>
+  <p class="sec-sub">The same four tabs mean something different depending on what you do. Your AI knows the difference.</p>
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+    <table class="tab-table">
+      <thead>
+        <tr>
+          <th>Tab</th>
+          <th>Developer</th>
+          <th>Coach / Consultant</th>
+          <th>Realtor / Agent</th>
+          <th>Designer / Creative</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>🤖 Ask Me</td><td>Stack, availability, rates</td><td>Services, packages, booking</td><td>Market, listings, process</td><td>Style, services, rates</td></tr>
+        <tr><td>🎨 Vibe</td><td>Design direction for their project</td><td>Coaching style & energy</td><td>Neighbourhood feel & lifestyle</td><td>Aesthetic mood & direction</td></tr>
+        <tr><td>🔧 Build</td><td>Stack · Timeline · Price scope</td><td>Program structure & duration</td><td>Deal timeline & process</td><td>Deliverables & revisions</td></tr>
+        <tr><td>🎲 Surprise</td><td>Random personal question</td><td>Random personal question</td><td>Random personal question</td><td>Random personal question</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── IMPORT METHODS ── -->
+<div class="section tight">
+  <div class="eyebrow">Bring Anything</div>
+  <div class="sec-title">We make it.<br><i>You apply it.</i></div>
+  <p class="sec-sub">No form-filling marathon. Import from wherever your info already lives — LinkedIn, a résumé, a photo, your voice, or just a conversation.</p>
+  <div class="import-grid">
+    <div class="imp"><div class="imp-ico">💼</div><div class="imp-lbl">LinkedIn</div><div class="imp-sub">URL or pasted text</div></div>
+    <div class="imp"><div class="imp-ico">📄</div><div class="imp-lbl">Résumé / CV</div><div class="imp-sub">PDF or Word upload</div></div>
+    <div class="imp"><div class="imp-ico">📇</div><div class="imp-lbl">Business Card</div><div class="imp-sub">Photo — AI reads it</div></div>
+    <div class="imp"><div class="imp-ico">🎙️</div><div class="imp-lbl">Voice Memo</div><div class="imp-sub">Talk — we transcribe</div></div>
+    <div class="imp"><div class="imp-ico">📸</div><div class="imp-lbl">Screenshot</div><div class="imp-sub">Any image with your info</div></div>
+    <div class="imp"><div class="imp-ico">🤖</div><div class="imp-lbl">Just Talk</div><div class="imp-sub">AI interviews you live</div></div>
+  </div>
+</div>
+
+<!-- ── USE CASES ── -->
+<div class="section tight">
+  <div class="eyebrow">Who It's For</div>
+  <div class="sec-title">If you have a<br><i>profession, you need this.</i></div>
+  <div class="use-grid">
+    <div class="use-card"><div class="use-ico">⚡</div><div class="use-title">Developers</div><div class="use-sub">Pre-sales scoping engine</div></div>
+    <div class="use-card"><div class="use-ico">🎨</div><div class="use-title">Designers</div><div class="use-sub">Portfolio with vibe direction</div></div>
+    <div class="use-card"><div class="use-ico">🧠</div><div class="use-title">Coaches</div><div class="use-sub">24/7 first-contact handler</div></div>
+    <div class="use-card"><div class="use-ico">🏠</div><div class="use-title">Realtors</div><div class="use-sub">Market & listing AI rep</div></div>
+    <div class="use-card"><div class="use-ico">📊</div><div class="use-title">Consultants</div><div class="use-sub">Qualify leads automatically</div></div>
+    <div class="use-card"><div class="use-ico">🎬</div><div class="use-title">Creators</div><div class="use-sub">Brand & collab inquiries</div></div>
+    <div class="use-card"><div class="use-ico">⚖️</div><div class="use-title">Lawyers</div><div class="use-sub">Practice area & intake</div></div>
+    <div class="use-card"><div class="use-ico">🚀</div><div class="use-title">Founders</div><div class="use-sub">Investor & press AI rep</div></div>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<div class="section tight">
+  <div class="eyebrow">What You Get</div>
+  <div class="sec-title">Everything.<br><i>Nothing missing.</i></div>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-ico">🤖</div><h4>AI That Knows You</h4><p>Your chatbot is trained on your real info — services, rates, availability, personality. It sounds like you, not a bot.</p></div>
+    <div class="feat"><div class="feat-ico">🔧</div><h4>Live Scope Reports</h4><p>Developers: clients describe their project, your AI scopes it — stack, timeline, price — and sends it your way. No DMs needed.</p></div>
+    <div class="feat"><div class="feat-ico">🎲</div><h4>Surprise Me</h4><p>Random personal questions that make your profile feel alive. People stay longer, trust faster, hire sooner.</p></div>
+    <div class="feat"><div class="feat-ico">🔒</div><h4>You Control Everything</h4><p>Choose exactly what's public, what trains your AI, and what stays private. Edit or delete anytime. Your data, always.</p></div>
+    <div class="feat"><div class="feat-ico">🔗</div><h4>One Link, Everywhere</h4><p>amai.page/yourname. Drop it in your bio, email signature, DMs. It replaces Linktree, About.me, and your outdated portfolio.</p></div>
+    <div class="feat"><div class="feat-ico">📨</div><h4>Email Capture Built In</h4><p>When someone wants a real conversation, they drop their email. You get an instant alert. The lead is yours, not the platform's.</p></div>
+  </div>
+</div>
+
+<!-- ── PRICING ── -->
+<div class="section tight" id="pricing">
+  <div class="eyebrow">Plans</div>
+  <div class="sec-title">Pick your<br><i>level.</i></div>
+  <div class="pricing-grid">
+    <div class="pc">
+      <div class="pc-name">Starter</div>
+      <div class="pc-price"><sup>$</sup>29</div>
+      <div class="pc-period">one-time payment</div>
+      <ul class="pc-list">
+        <li>Hero profile site</li>
+        <li>Developer or Professional mode</li>
+        <li>All 4 tabs — Ask, Vibe, Build, Surprise</li>
+        <li>All 6 import methods</li>
+        <li>AI chat — 100 msgs/month</li>
+        <li>AmAI.page link</li>
+        <li>Consent & privacy controls</li>
+        <li class="off">Custom domain</li>
+        <li class="off">Analytics</li>
+        <li class="off">Email capture alerts</li>
+      </ul>
+      <a class="btn-secondary" href="#signup" style="width:100%;text-align:center;display:block;padding:.75rem;">Get Started</a>
+    </div>
+    <div class="pc hot">
+      <div class="pc-badge">✦ Most Popular</div>
+      <div class="pc-name">Pro</div>
+      <div class="pc-price"><sup>$</sup>19</div>
+      <div class="pc-period">per month</div>
+      <ul class="pc-list">
+        <li>Everything in Starter</li>
+        <li>Unlimited AI chat</li>
+        <li>Custom domain support</li>
+        <li>Email capture + instant alerts</li>
+        <li>Visitor analytics dashboard</li>
+        <li>Scope report email delivery</li>
+        <li>Profile theme options</li>
+        <li>Priority AI responses</li>
+        <li class="off">White-label</li>
+        <li class="off">Multiple profiles</li>
+      </ul>
+      <a class="btn-primary" href="#signup" style="width:100%;text-align:center;display:block;padding:.75rem;">Go Pro</a>
+    </div>
+    <div class="pc">
+      <div class="pc-name">Agency</div>
+      <div class="pc-price"><sup>$</sup>79</div>
+      <div class="pc-period">per month</div>
+      <ul class="pc-list">
+        <li>Up to 10 profiles</li>
+        <li>Unlimited AI chat per profile</li>
+        <li>Custom domains per profile</li>
+        <li>White-label — no AmAI branding</li>
+        <li>Client management dashboard</li>
+        <li>Full analytics suite</li>
+        <li>Team access</li>
+        <li>Priority support</li>
+        <li>All themes + color control</li>
+        <li>Early access to new features</li>
+      </ul>
+      <a class="btn-secondary" href="#signup" style="width:100%;text-align:center;display:block;padding:.75rem;">Contact Us</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── SIGNUP ── -->
+<div class="section tight" id="signup" style="padding-bottom:8rem;">
+  <div class="signup-wrap" id="signupForm">
+    <div class="eyebrow">Build My AmAI</div>
+    <div class="signup-title">Let's Build<br>Your Identity.</div>
+    <p class="signup-sub">Fill this out — we'll build your AI profile and send you a preview within 48 hours. No coding. No design skills needed. Just you.</p>
+
+    <div class="frow">
+      <div class="field"><label>Your Name / Handle</label><input type="text" placeholder="Full name or @handle" id="f-name"/></div>
+      <div class="field"><label>Title / Role</label><input type="text" placeholder="e.g. Full-Stack Developer" id="f-title"/></div>
+    </div>
+    <div class="field"><label>One-Line Pitch</label><input type="text" placeholder="What you do in one bold sentence" id="f-pitch"/></div>
+    <div class="field"><label>Your Services or Skills</label><input type="text" placeholder="Comma separated — React, Node, Brand Design, Coaching..." id="f-services"/></div>
+
+    <div class="field"><label>Choose Your Mode</label></div>
+    <div class="mode-pick">
+      <div class="mode-opt chosen" id="mDev" onclick="pickMode('dev')">
+        <div class="mode-opt-icon">⚡</div>
+        <div class="mode-opt-name">Developer</div>
+        <div class="mode-opt-desc">Clients scope projects. AI gives real estimates. You get qualified leads.</div>
+      </div>
+      <div class="mode-opt" id="mPro" onclick="pickMode('pro')">
+        <div class="mode-opt-icon">🌐</div>
+        <div class="mode-opt-name">Professional</div>
+        <div class="mode-opt-desc">For coaches, consultants, realtors, creatives — anyone.</div>
+      </div>
+    </div>
+
+    <div class="frow">
+      <div class="field"><label>Starting Rate <span class="opt">optional</span></label><input type="text" placeholder="$150/hr or from $2,000"/></div>
+      <div class="field"><label>Availability</label>
+        <select><option>Open to work now</option><option>Available next month</option><option>Booked — waitlist only</option></select>
+      </div>
+    </div>
+
+    <div class="field"><label>Your Vibe / Personality <span class="opt">trains your AI</span></label>
+      <textarea placeholder="Direct, no fluff. Ships fast. Dark mode everything. Cares about craft over clout."></textarea>
+    </div>
+
+    <div class="frow">
+      <div class="field"><label>Social Links</label><input type="text" placeholder="@handle or URLs"/></div>
+      <div class="field"><label>Location <span class="opt">optional</span></label><input type="text" placeholder="NYC, Remote, Global"/></div>
+    </div>
+
+    <div class="frow">
+      <div class="field"><label>Your Email</label><input type="email" placeholder="you@email.com" id="f-email"/></div>
+      <div class="field"><label>Your AmAI Link</label><input type="text" placeholder="amai.page/yourname" id="f-slug"/></div>
+    </div>
+
+    <div class="field"><label>Plan</label>
+      <select><option>Starter — $29 one-time</option><option>Pro — $19/month</option><option>Agency — $79/month</option></select>
+    </div>
+
+    <div class="consent-mini">
+      <div class="consent-mini-title">✦ Your Consent & Privacy</div>
+      <label class="ci"><input type="checkbox" checked/> I consent to AmAI building my profile from the info I provide</label>
+      <label class="ci"><input type="checkbox" checked/> I understand I can edit, update, or delete my profile at any time</label>
+      <label class="ci"><input type="checkbox" checked/> I own all content I submit — AmAI makes no claim on it</label>
+      <label class="ci"><input type="checkbox" checked/> AmAI will never sell my data to third parties</label>
+    </div>
+
+    <button class="btn-primary" style="width:100%;font-size:.92rem;padding:1.05rem;margin-top:.3rem;" onclick="submitForm()">
+      Build My AmAI ✦
+    </button>
+    <p class="form-note">Profile preview delivered within 48 hours. · $0 charged until you approve your preview.</p>
+  </div>
+
+  <div class="success-box" id="successBox">
+    <div class="success-title">✦ You're In.</div>
+    <p class="success-sub">Your AmAI profile is being built right now.<br>Check your email — preview coming within 48 hours.</p>
+    <span class="success-link" id="successLink">amai.page/yourname</span>
+    <p class="success-tip">Put this link in your bio. Your AI does the talking from here.</p>
+  </div>
+</div>
+
+<!-- ── FOOTER ── */
+<footer>
+  <span class="footer-logo">AmAI</span>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+    <a href="#">Twitter / X</a>
+  </div>
+  <span class="footer-copy">© 2026 <b>AmAI</b> — More believable than Google. Curated by you.</span>
+</footer>
+
+<script>
+// ── CLOCK ──
+function tick(){
+  const n=new Date(),h=n.getHours()%12||12,m=String(n.getMinutes()).padStart(2,'0'),s=String(n.getSeconds()).padStart(2,'0'),ap=n.getHours()>=12?'PM':'AM',str=`${h}:${m}:${s} ${ap}`;
+  ['dClock','pClock'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=str;});
+}
+setInterval(tick,1000);tick();
+
+// ── TAB SWITCHERS ──
+function dt(name,el){
+  document.querySelectorAll('#d-ask,#d-vibe,#d-build,#d-surp').forEach(p=>p.classList.remove('on'));
+  el.closest('.pi-tabs').querySelectorAll('.pi-tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');document.getElementById('d-'+name).classList.add('on');
+}
+function pt(name,el){
+  document.querySelectorAll('#p-ask,#p-vibe,#p-build,#p-surp').forEach(p=>p.classList.remove('on'));
+  el.closest('.pi-tabs').querySelectorAll('.pi-tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');document.getElementById('p-'+name).classList.add('on');
+}
+
+// ── AI CALL ──
+async function ai(system,messages,max=600){
+  const r=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:max,system,messages})
+  });
+  const d=await r.json();
+  return d.content?.find(b=>b.type==='text')?.text||'';
+}
+
+// ── PERSONAS ──
+const P_DASK=`You are the AI on a developer's AmAI profile. Developer: full-stack, uses React/Node/Supabase/AI APIs, open to work, rates from $150/hr, 5+ years experience, ships fast, remote-first, dark-mode aesthetic. Answer in 1-3 sentences, cool and direct. Unknown questions: suggest emailing.`;
+const P_DVIBE=`You are giving visual/design direction for a website project. The client describes what they want. Respond with: Aesthetic direction (2 sentences), Key elements (color mood, typography feel, motion style), One reference point. Punchy and visual. No bullet lists — flowing prose only.`;
+const P_DBUILD=`You scope web/app projects for a React/Node/Supabase/AI developer. Respond EXACTLY:\nSuggested Stack: [technologies]\nComplexity: [Low/Medium/High]\nTimeline: [X–Y weeks]\nCaveat: [one honest risk or delay warning]\n\nInterested? Hit SEND TO DEV to start the conversation.`;
+const P_DSURP=`Answer a fun random question about a developer who loves dark mode, builds with React/Supabase/AI, works late, hates unnecessary meetings, cares about craft. Make the question personal and quirky — NOT about tech stack. Something like working habits, hot takes, music, naming conventions, coffee order. Format strictly:\nQ: [question]\nA: [answer in 1-2 sentences, personality-forward]`;
+const P_PASK=`You are the AI on a professional coach/consultant's AmAI profile. Direct, warm, results-focused. Available for new clients, rates from $200/hr, works remotely. Answer in 1-3 sentences. Warm but no-nonsense.`;
+const P_PBUILD=`You create process plans for a coach/consultant. Client describes their goal. Respond:\nEngagement Type: [type]\nTimeline: [duration]\nWhat to expect: [2 sentences on the process]\nNext step: [one clear action]\n\nGrounded and encouraging.`;
+const P_PSURP=`Answer a fun random question about a professional coach who is direct, loves results, drinks too much coffee, has strong opinions on productivity, believes most meetings should be emails. Format strictly:\nQ: [question]\nA: [answer in 1-2 sentences]`;
+
+// ── DEV ASK ──
+const dAskH=[];
+async function dAsk(){
+  const inp=document.getElementById('dAskInp'),txt=inp.value.trim();if(!txt)return;inp.value='';
+  addMsg('dAskMsgs',txt,'u');dAskH.push({role:'user',content:txt});
+  const tid=typing('dAskMsgs');
+  try{const r=await ai(P_DASK,dAskH);rmTyping(tid,'dAskMsgs');addMsg('dAskMsgs',r,'b');dAskH.push({role:'assistant',content:r});}
+  catch{rmTyping(tid,'dAskMsgs');addMsg('dAskMsgs','Try again in a moment!','b');}
+}
+function dAskQ(q){document.getElementById('dAskInp').value=q;dAsk();}
+
+// ── DEV VIBE ──
+async function dVibe(){
+  const txt=document.getElementById('dVibeInp').value.trim();if(!txt)return;
+  const res=document.getElementById('dVibeRes'),t=document.getElementById('dVibeText');
+  res.style.display='block';t.textContent='Generating vibe direction...';
+  try{t.textContent=await ai(P_DVIBE,[{role:'user',content:txt}]);res.style.display='block';}
+  catch{t.textContent='Try again in a moment.';}
+}
+function dVibeQ(q){document.getElementById('dVibeInp').value=q;dVibe();}
+
+// ── DEV BUILD ──
+async function dBuild(){
+  const txt=document.getElementById('dBuildInp').value.trim();if(!txt)return;
+  const res=document.getElementById('dScopeRes'),t=document.getElementById('dScopeText');
+  res.style.display='block';t.innerHTML='<span style="color:var(--muted)">Scoping your project...</span>';
+  try{t.innerHTML=(await ai(P_DBUILD,[{role:'user',content:txt}])).replace(/\n/g,'<br>');res.style.display='block';}
+  catch{t.textContent='Try again in a moment.';}
+}
+function dBuildQ(q){document.getElementById('dBuildInp').value=q;dBuild();}
+function dBuildClear(){document.getElementById('dScopeRes').style.display='none';document.getElementById('dBuildInp').value='';}
+
+// ── DEV SURPRISE ──
+async function dSurp(){
+  const q=document.getElementById('dSurpQ'),a=document.getElementById('dSurpA');
+  q.textContent='Thinking...';a.style.display='none';
+  try{
+    const r=await ai(P_DSURP,[{role:'user',content:'Go.'}]);
+    const lines=r.split('\n').filter(l=>l.trim());
+    const ql=lines.find(l=>l.startsWith('Q:'));const al=lines.find(l=>l.startsWith('A:'));
+    if(ql&&al){q.textContent=ql.replace('Q:','').trim();a.textContent=al.replace('A:','').trim();a.style.display='block';}
+    else{q.textContent=r;}
+  }catch{q.textContent='Ask me something else!';}
+}
+
+// ── PRO ASK ──
+const pAskH=[];
+async function pAsk(){
+  const inp=document.getElementById('pAskInp'),txt=inp.value.trim();if(!txt)return;inp.value='';
+  addMsg('pAskMsgs',txt,'u');pAskH.push({role:'user',content:txt});
+  const tid=typing('pAskMsgs');
+  try{const r=await ai(P_PASK,pAskH);rmTyping(tid,'pAskMsgs');addMsg('pAskMsgs',r,'b');pAskH.push({role:'assistant',content:r});}
+  catch{rmTyping(tid,'pAskMsgs');addMsg('pAskMsgs','Try again in a moment!','b');}
+}
+function pAskQ(q){document.getElementById('pAskInp').value=q;pAsk();}
+
+// ── PRO BUILD ──
+async function pBuild(){
+  const txt=document.getElementById('pBuildInp').value.trim();if(!txt)return;
+  const res=document.getElementById('pProcRes'),t=document.getElementById('pProcText');
+  res.style.display='block';t.innerHTML='<span style="color:var(--muted)">Building your plan...</span>';
+  try{t.innerHTML=(await ai(P_PBUILD,[{role:'user',content:txt}])).replace(/\n/g,'<br>');res.style.display='block';}
+  catch{t.textContent='Try again in a moment.';}
+}
+function pBuildClear(){document.getElementById('pProcRes').style.display='none';document.getElementById('pBuildInp').value='';}
+
+// ── PRO SURPRISE ──
+async function pSurp(){
+  const q=document.getElementById('pSurpQ'),a=document.getElementById('pSurpA');
+  q.textContent='Thinking...';a.style.display='none';
+  try{
+    const r=await ai(P_PSURP,[{role:'user',content:'Go.'}]);
+    const lines=r.split('\n').filter(l=>l.trim());
+    const ql=lines.find(l=>l.startsWith('Q:'));const al=lines.find(l=>l.startsWith('A:'));
+    if(ql&&al){q.textContent=ql.replace('Q:','').trim();a.textContent=al.replace('A:','').trim();a.style.display='block';}
+    else{q.textContent=r;}
+  }catch{q.textContent='Ask me something else!';}
+}
+
+// ── MSG HELPERS ──
+function addMsg(cid,txt,who){
+  const d=document.createElement('div');
+  d.className=`pmsg pmsg-${who==='u'?'u':'b'}`;d.textContent=txt;
+  const c=document.getElementById(cid);c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function typing(cid){
+  const id='t'+Math.random().toString(36).slice(2);
+  const d=document.createElement('div');d.id=id;d.className='pmsg pmsg-b';
+  d.innerHTML='<span style="color:var(--muted);letter-spacing:.12em">· · ·</span>';
+  const c=document.getElementById(cid);c.appendChild(d);c.scrollTop=c.scrollHeight;
+  return id;
+}
+function rmTyping(id){const e=document.getElementById(id);if(e)e.remove();}
+
+// ── MODE PICK ──
+function pickMode(m){
+  document.getElementById('mDev').classList.toggle('chosen',m==='dev');
+  document.getElementById('mPro').classList.toggle('chosen',m==='pro');
+}
+
+// ── FORM SUBMIT ──
+function submitForm(){
+  const name=document.getElementById('f-name').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  const slug=document.getElementById('f-slug').value.trim().replace(/[^a-z0-9]/gi,'').toLowerCase()||'yourname';
+  if(!name||!email){
+    if(!name)document.getElementById('f-name').style.borderColor='var(--orange)';
+    if(!email)document.getElementById('f-email').style.borderColor='var(--orange)';
+    return;
+  }
+  document.getElementById('signupForm').style.display='none';
+  document.getElementById('successLink').textContent=`amai.page/${slug}`;
+  document.getElementById('successBox').style.display='block';
+  document.getElementById('successBox').scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+</body>
+</html>
